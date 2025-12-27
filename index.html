@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GOAT WORK OF HUMANITY</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial Black', Arial, sans-serif;
+      background: #0b0b0b;
+      color: white;
+    }
+    header {
+      padding: 25px;
+      text-align: center;
+      background: #000;
+      border-bottom: 2px solid #222;
+    }
+    header h1 {
+      letter-spacing: 3px;
+      font-size: 2.2rem;
+    }
+    header p {
+      opacity: 0.8;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      padding: 30px;
+    }
+    .card {
+      background: #151515;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+    }
+    .slider {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+    .slider img {
+      width: 100%;
+      display: none;
+    }
+    .slider img.active {
+      display: block;
+    }
+    .slider button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.7);
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    .prev { left: 5px; }
+    .next { right: 5px; }
+    h2 {
+      margin: 15px 0 5px;
+    }
+    .price {
+      font-size: 1.1rem;
+      color: #7CFF00;
+    }
+    button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      background: #7CFF00;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    #cart {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #000;
+      border: 2px solid #7CFF00;
+      padding: 15px;
+      border-radius: 10px;
+      width: 260px;
+    }
+    #cart h3 {
+      margin-top: 0;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>GOAT WORK OF HUMANITY</h1>
+  <p>Streetwear • Limited Drops • Real Culture</p>
+</header>
+
+<section class="products">
+
+  <div class="card">
+    <div class="slider">
+      <img src="https://via.placeholder.com/400x400?text=Front" class="active">
+      <img src="https://via.placeholder.com/400x400?text=Back">
+      <button class="prev" onclick="slide(this,-1)">‹</button>
+      <button class="next" onclick="slide(this,1)">›</button>
+    </div>
+    <h2>GOAT Hoodie</h2>
+    <p class="price">$65</p>
+    <button onclick="addToCart('GOAT Hoodie',65)">Add to Cart</button>
+  </div>
+
+  <div class="card">
+    <div class="slider">
+      <img src="https://via.placeholder.com/400x400?text=Front" class="active">
+      <img src="https://via.placeholder.com/400x400?text=Back">
+      <button class="prev" onclick="slide(this,-1)">‹</button>
+      <button class="next" onclick="slide(this,1)">›</button>
+    </div>
+    <h2>GOAT Tee</h2>
+    <p class="price">$35</p>
+    <button onclick="addToCart('GOAT Tee',35)">Add to Cart</button>
+  </div>
+
+</section>
+
+<div id="cart">
+  <h3>Cart</h3>
+  <ul id="cartItems"></ul>
+  <p><strong>Total: $<span id="total">0</span></strong></p>
+  <button onclick="checkout()">Checkout (Cash App)</button>
+</div>
+
+<footer>
+  © 2025 GOAT WORK OF HUMANITY
+</footer>
+
+<script>
+  let total = 0;
+  function addToCart(name, price) {
+    const li = document.createElement('li');
+    li.textContent = name + ' - $' + price;
+    document.getElementById('cartItems').appendChild(li);
+    total += price;
+    document.getElementById('total').textContent = total;
+  }
+
+  function checkout() {
+    window.location.href = "https://cash.app/$goatworkofhumanity";
+  }
+
+  function slide(btn, dir) {
+    const slider = btn.parentElement;
+    const imgs = slider.querySelectorAll('img');
+    let index = [...imgs].findIndex(img => img.classList.contains('active'));
+    imgs[index].classList.remove('active');
+    index = (index + dir + imgs.length) % imgs.length;
+    imgs[index].classList.add('active');
+  }
+</script>
+
+</body>
+</html>
